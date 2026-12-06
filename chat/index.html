@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#166088">
+    <title>Messagerie CARR2VIP</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <div id="login-screen" class="screen">
+        <div class="login-card">
+            <h1>💬 Messagerie CARR2VIP</h1>
+            <p class="subtitle">Échangez avec les propriétaires et l'artisan, où que vous soyez au Bénin.</p>
+            <form id="login-form">
+                <label for="pseudo">Votre nom</label>
+                <input type="text" id="pseudo" placeholder="Ex : Kossi A." maxlength="40" required>
+                <label for="phone">Votre numéro (Bénin)</label>
+                <input type="tel" id="phone" placeholder="Ex : +229 97 00 00 00" maxlength="20">
+                <label for="role">Votre rôle</label>
+                <select id="role">
+                    <option value="proprietaire">Propriétaire</option>
+                    <option value="artisan">Artisan rénovation</option>
+                    <option value="invite">Invité</option>
+                </select>
+                <button type="submit" class="button primary">Entrer dans la messagerie</button>
+            </form>
+            <p id="connection-status" class="status"></p>
+        </div>
+    </div>
+
+    <div id="chat-screen" class="screen hidden">
+        <header class="chat-header">
+            <div class="header-left">
+                <span id="current-room-name">Salon général</span>
+                <small id="connection-mode"></small>
+            </div>
+            <select id="room-select" title="Choisir un salon"></select>
+            <button id="new-room-button" class="button small" title="Créer un salon">＋ Salon</button>
+            <button id="logout-button" class="button small ghost">Quitter</button>
+        </header>
+
+        <div class="chat-layout">
+            <main id="messages" class="messages" aria-live="polite"></main>
+            <aside id="presence-panel" class="presence">
+                <h2>En ligne</h2>
+                <ul id="presence-list"></ul>
+            </aside>
+        </div>
+
+        <form id="message-form" class="message-form">
+            <input type="text" id="message-input" placeholder="Écrivez votre message…" maxlength="1000" autocomplete="off" required>
+            <button type="submit" class="button primary">Envoyer</button>
+        </form>
+    </div>
+
+    <script src="firebase-config.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-database-compat.js"></script>
+    <script src="app.js"></script>
+</body>
+</html>
