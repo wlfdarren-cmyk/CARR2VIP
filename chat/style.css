@@ -1,0 +1,298 @@
+:root {
+    --primary-color: #4a6fa5;
+    --secondary-color: #166088;
+    --accent-color: #4fc3f7;
+    --light-color: #f8f9fa;
+    --dark-color: #343a40;
+    --success-color: #28a745;
+    --error-color: #dc3545;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    line-height: 1.5;
+    color: var(--dark-color);
+    background-color: #f5f7fa;
+    height: 100vh;
+    display: flex;
+    flex-direction: column;
+}
+
+.hidden {
+    display: none !important;
+}
+
+.screen {
+    display: flex;
+    flex-direction: column;
+    flex: 1;
+    min-height: 0;
+}
+
+#login-screen {
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+}
+
+.login-card {
+    background: white;
+    border-radius: 10px;
+    box-shadow: 0 4px 16px rgba(0, 0, 0, 0.08);
+    padding: 28px;
+    max-width: 420px;
+    width: 100%;
+}
+
+.login-card h1 {
+    text-align: center;
+    margin-bottom: 10px;
+    color: var(--secondary-color);
+    font-size: 1.4rem;
+}
+
+.subtitle {
+    text-align: center;
+    color: #666;
+    margin-bottom: 20px;
+    font-size: 0.95rem;
+}
+
+#login-form label {
+    display: block;
+    margin: 12px 0 4px;
+    font-weight: 600;
+    color: var(--primary-color);
+    font-size: 0.9rem;
+}
+
+#login-form input,
+#login-form select {
+    width: 100%;
+    padding: 10px 12px;
+    border: 1px solid #ced4da;
+    border-radius: 6px;
+    font-size: 1rem;
+    background: white;
+}
+
+#login-form input:focus,
+#login-form select:focus {
+    outline: 2px solid var(--accent-color);
+    border-color: var(--accent-color);
+}
+
+.button {
+    display: inline-block;
+    padding: 10px 18px;
+    border: none;
+    border-radius: 6px;
+    font-size: 1rem;
+    cursor: pointer;
+    text-decoration: none;
+    text-align: center;
+    transition: background-color 0.2s ease;
+}
+
+.button.primary {
+    background: var(--secondary-color);
+    color: white;
+}
+
+.button.primary:hover {
+    background: #114a6a;
+}
+
+.button.small {
+    padding: 6px 12px;
+    font-size: 0.85rem;
+    background: white;
+    color: var(--secondary-color);
+    border: 1px solid var(--secondary-color);
+}
+
+.button.ghost {
+    background: transparent;
+    border: 1px solid #ced4da;
+    color: #666;
+}
+
+.status {
+    text-align: center;
+    margin-top: 14px;
+    font-size: 0.85rem;
+    color: #666;
+}
+
+.status.offline {
+    color: var(--error-color);
+}
+
+.chat-header {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 10px 14px;
+    background: var(--secondary-color);
+    color: white;
+    flex-wrap: wrap;
+}
+
+.header-left {
+    display: flex;
+    flex-direction: column;
+    margin-right: auto;
+}
+
+#current-room-name {
+    font-weight: 700;
+    font-size: 1.05rem;
+}
+
+#connection-mode {
+    font-size: 0.75rem;
+    opacity: 0.85;
+}
+
+.chat-header select {
+    max-width: 180px;
+    padding: 6px 8px;
+    border-radius: 6px;
+    border: none;
+    font-size: 0.85rem;
+}
+
+.chat-layout {
+    display: flex;
+    flex: 1;
+    min-height: 0;
+}
+
+.messages {
+    flex: 1;
+    overflow-y: auto;
+    padding: 16px;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    background: #eef2f7;
+}
+
+.message {
+    max-width: 78%;
+    padding: 9px 13px;
+    border-radius: 12px;
+    background: white;
+    box-shadow: 0 1px 2px rgba(0, 0, 0, 0.06);
+    word-wrap: break-word;
+}
+
+.message.mine {
+    align-self: flex-end;
+    background: var(--primary-color);
+    color: white;
+}
+
+.message .meta {
+    display: block;
+    font-size: 0.72rem;
+    opacity: 0.75;
+    margin-bottom: 3px;
+}
+
+.message .text {
+    font-size: 0.95rem;
+    white-space: pre-wrap;
+}
+
+.message.system {
+    align-self: center;
+    background: transparent;
+    box-shadow: none;
+    color: #666;
+    font-size: 0.8rem;
+}
+
+.presence {
+    width: 200px;
+    background: white;
+    border-left: 1px solid #e2e8f0;
+    padding: 14px;
+    overflow-y: auto;
+}
+
+.presence h2 {
+    font-size: 0.85rem;
+    color: var(--primary-color);
+    margin-bottom: 10px;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+}
+
+.presence ul {
+    list-style: none;
+}
+
+.presence li {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 6px 0;
+    font-size: 0.88rem;
+    border-bottom: 1px solid #f0f3f7;
+}
+
+.presence li small {
+    color: #888;
+    font-size: 0.72rem;
+}
+
+.dot {
+    width: 9px;
+    height: 9px;
+    border-radius: 50%;
+    background: var(--success-color);
+    flex-shrink: 0;
+}
+
+.message-form {
+    display: flex;
+    gap: 8px;
+    padding: 10px 12px;
+    background: white;
+    border-top: 1px solid #e2e8f0;
+}
+
+#message-input {
+    flex: 1;
+    padding: 11px 14px;
+    border: 1px solid #ced4da;
+    border-radius: 22px;
+    font-size: 1rem;
+}
+
+#message-input:focus {
+    outline: 2px solid var(--accent-color);
+    border-color: var(--accent-color);
+}
+
+@media (max-width: 700px) {
+    .presence {
+        display: none;
+    }
+
+    .message {
+        max-width: 88%;
+    }
+
+    #login-form input,
+    #login-form select {
+        font-size: 16px;
+    }
+}
